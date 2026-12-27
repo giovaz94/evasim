@@ -48,7 +48,7 @@ jobs:
       pull-requests: write
     concurrency:
       group: release-and-delivery-${{ github.event.number || github.ref }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs: # see release.config.js
       release-status: ${{ env.RELEASE_STATUS }}
       release_version: ${{ env.RELEASE_VERSION }}
@@ -84,7 +84,7 @@ jobs:
       - release
     # Trigger this job only if the semantic release bot has released a new version
     if: ${{ needs.release.outputs.release-status == 'released' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
@@ -108,7 +108,7 @@ jobs:
         contains(join(needs.*.result, ','), 'failure')
         || !contains(join(needs.*.result, ','), 'cancelled')
       )
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Verify no failures occurred in needed jobs
         # if there are failures, false is executed and the job fails.
